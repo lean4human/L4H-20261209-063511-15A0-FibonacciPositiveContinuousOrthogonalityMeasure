@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-063511-15A0-FibonacciPositiveContinuousOrthogonalityMeasure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a Fibonacci-positive specialization $(\\vec x,\\vec y)$ whose associated orthogonality measure on $[0,\\infty)$ is continuous? More explicitly, seek a Borel probability measure $\\nu$ on $[0,\\infty)$ with finite moments of every order and $\\nu(\\{t\\})=0$ for every $t\\ge 0$. The polynomials determined by\n$$\nP_0(t)=1,\\qquad P_1(t)=t-x_1,\\qquad\nP_{n+1}(t)=(t-x_{n+1})P_n(t)-y_nP_{n-1}(t)\\quad(n\\ge 1)\n$$\nmust be pairwise orthogonal in $L^2(\\nu)$.",
+          "title": "Continuous orthogonality measure for a Fibonacci-positive specialization (Petrov–Scott Problem 10.5)",
+          "value": "The question asks whether strict positivity of all Young–Fibonacci clone Schur evaluations is compatible with an atomless Stieltjes orthogonality measure. The Fibonacci-positive Askey-scheme examples in §10 have discrete measures."
+        },
+        "zh": {
+          "statement": "是否存在一个 Fibonacci（斐波那契）正特化 $(\\vec x,\\vec y)$，使其在 $[0,\\infty)$ 上具有连续的正交测度？具体而言，求 $[0,\\infty)$ 上的 Borel 概率测度 $\\nu$，使其任意阶矩均有限，并且对每个 $t\\ge 0$ 都有 $\\nu(\\{t\\})=0$。由下式确定的多项式须在 $L^2(\\nu)$ 中两两正交。\n$$\nP_0(t)=1,\\qquad P_1(t)=t-x_1,\\qquad\nP_{n+1}(t)=(t-x_{n+1})P_n(t)-y_nP_{n-1}(t)\\quad(n\\ge 1).\n$$",
+          "title": "Fibonacci 正特化的连续正交测度（Petrov–Scott 第 10.5 题）",
+          "value": "本题问 Young–Fibonacci 格上所有克隆 Schur 函数的取值严格为正，能否与无原子的 Stieltjes 正交测度同时成立。第 10 节所举具有 Fibonacci 正性的 Askey 体系例子都给出离散测度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leonid Petrov",
+          "Jeanne Scott"
+        ],
+        "locator": "arXiv:2412.21126v2, §10.6.3, Problem 10.5, printed and PDF p. 53.",
+        "path": "README.md",
+        "prior_credit": "Petrov and Scott pose Problem 10.5. Theorem 7.1 supplies the Stieltjes association. In §10.6.2 they exclude the Laguerre specializations. In §10.6.3 they cite Chihara (1978, pp. 120–121) for a sufficient discreteness condition for convergent-type specializations when the sequence c_k has a finite limit.",
+        "revision": "86127189a04c6fc756ada8527ffcdc6663376cfb",
+        "sha256": "0e2586159fe2c8f6daf4848fdaae1a7a728d061d81a586db5a94c7a62a9bdeb4"
+      },
+      "state": "preparing",
+      "target_digest": "8a9e4459fe6f30867a00b5cf6cd0a21c2b6a3568a66df9f9285a33b560806085"
+    }
+  }
 }
