@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton condition includes t = 0. For t < 0 it follows from zero mass on the negative half-line. Continuous measures may also be singular with respect to Lebesgue measure.",
+      "clause": "existence-and-continuity",
+      "conclusion": "A witness is one pair of sequences with a continuous orthogonality measure. The existential ranges over the representing measures, which covers the possibility of an indeterminate Stieltjes moment problem.",
+      "definitions": "For a finite positive Borel measure on the real line, the jump of its distribution function at t is the mass of the singleton {t}. Zero mass at all such points expresses continuity of the distribution function.",
+      "dependencies": "Use the Borel measure of Theorem 7.1 and the jump formula for a finite cumulative distribution function. For the association with a given pair of sequences, the recurrence and orthogonality against P₀ fix the moments after normalization.",
+      "hypotheses": "The two sequences must be strictly Fibonacci positive and the same measure must satisfy the Stieltjes orthogonality conditions for the polynomials of those sequences. Both types in Theorem 4.12 remain in scope.",
+      "nonvacuity": "Total mass one excludes the zero measure. A countably supported probability has a positive singleton by countable additivity, so the atomlessness requirement forces infinite support.",
+      "quantifiers": "Problem 10.5, p. 53, existentially quantifies one specialization and an associated measure. Lean uses one triple with all conditions conjoined, and quantifies over every real point for the singleton test.",
+      "scope_and_credit": "Leonid Petrov and Jeanne Scott pose this existence question in §1.3, p. 6, and Problem 10.5, p. 53. Section 18, p. 85, refers more broadly to discreteness of support. The reviewed reading follows the numbered question and the introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word corresponds to A₀ = 1. Taking r = 0 uses the empty suffix. Taking k = 0 gives a word starting with 2 and tests the one-by-one shifted determinant.",
+      "clause": "fibonacci-positivity",
+      "conclusion": "Induction on word length gives positivity from the determinant inequalities. Conversely the words 1ⁿ give Aₙ, and taking u = 1ʳ gives Bₖ(r) = s(1ᵏ21ʳ) / s(1ʳ).",
+      "definitions": "Definition 2.5 gives s(1ⁿ) = Aₙ and s(1ᵏ2u) = Bₖ(|u|)s(u), where |u| sums the letters. Strict positivity is equivalent to positivity of both determinant families in §4.1.",
+      "dependencies": "Equation (2.10), Remark 2.4, and the factorization in Definition 2.5 justify replacing the word predicate by real determinant inequalities. The real parametrization is also stated in Theorem 4.12.",
+      "hypotheses": "All word evaluations are strictly positive. The base determinant A₁ gives real positive x₁ and B₀(r) gives real positive yᵣ₊₁. The expansion Aₙ = xₙAₙ₋₁ − yₙ₋₁Aₙ₋₂ and positivity of its terms Aₙ,Aₙ₋₁,Aₙ₋₂ then force each xₙ to be real and positive.",
+      "nonvacuity": "All sizes and shifts occur as actual Fibonacci words. The Plancherel example in (2.17) has Aₙ = 1 and Bₖ(r) = r + 1 for every admissible index.",
+      "quantifiers": "Every finite Fibonacci word in Definition 4.1 is tested. The determinant form quantifies all natural sizes n and all pairs of natural indices k,r.",
+      "scope_and_credit": "The criterion is from Petrov and Scott, §4.1, p. 21. Problem 10.5 tests all strictly positive specializations, with no restrictions to the alternative q-Charlier family of Conjecture 6.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the determinant of the empty matrix is 1. At n = 1 the only entry is x₁. At n = 2 the determinant is x₁x₂ − y₁.",
+      "clause": "A-determinants",
+      "conclusion": "Matrix.det therefore computes exactly the Aₙ determinant in equation (2.10) for each size used in the positivity condition.",
+      "definitions": "The three branches have entries xᵢ₊₁ on the diagonal, yᵢ₊₁ immediately above it, and 1 immediately below it. Every other entry is zero.",
+      "dependencies": "Equation (2.10) and the placement of entries in A in (4.1) determine the matrix. Lean uses Mathlib finite real matrix determinants.",
+      "hypotheses": "Both sequences are evaluated at indices at least one. At finite n the Fin n domain restricts all referenced matrix positions to the leading n by n block.",
+      "nonvacuity": "The n = 1 and n = 2 inequalities impose strict conditions on actual sequence values. Only the size-zero inequality follows directly from the determinant convention.",
+      "quantifiers": "For each natural n, both matrix indices range over Fin n. Row i of the zero-based matrix is row i+1 in the one-based sequence notation of (2.10).",
+      "scope_and_credit": "Aₙ is the unshifted determinant of Petrov and Scott. All-shift testing for the companion determinants belongs to the separate Bₖ(r) family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 only the entry yᵣ₊₁ remains. For k = 1 the two-by-two determinant is yᵣ₊₁xᵣ₊₃ − xᵣ₊₁yᵣ₊₂.",
+      "clause": "shifted-B-determinants",
+      "conclusion": "These entries yield Bₖ computed from the r-shifts of both paper sequences. Its finite block starts at the first row of the matrix Bᵣ in (4.1).",
+      "definitions": "The exceptional first-row entries are yᵣ₊₁ and xᵣ₊₁yᵣ₊₂. For a zero-based row i ≥ 1, the other bands are xᵣ₊ᵢ₊₂, yᵣ₊ᵢ₊₂ and a subdiagonal 1, matching (2.10) and (4.1).",
+      "dependencies": "Remark 2.4 defines the shifts by adding r to sequence indices. The defining array in (2.10) and its shifted infinite version (4.1) supply the entries.",
+      "hypotheses": "The first-row exceptions precede the ordinary band cases. The finite index type truncates the first row and omits entries further along the superdiagonal at the last row.",
+      "nonvacuity": "The family imposes yᵣ₊₁ > 0 already when k = 0 and additional relations starting at k = 1. The zero shift gives the paper’s unshifted Bₖ.",
+      "quantifiers": "For every k,r ≥ 0 the Lean indices are in Fin (k+1), and the same shift r is added to the subscripts of both sequences.",
+      "scope_and_credit": "The shifted B criterion belongs to Petrov and Scott §4.1 and implements the factor in the recursive definition of each word 1ᵏ2u.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 0 and n = 1 polynomial cases are independent constructors. The first recursive case is P₂ = (t − x₂)(t − x₁) − y₁.",
+      "clause": "monic-recurrence",
+      "conclusion": "Induction on the recurrence gives exactly the monic Pₙ of Theorem 7.1, since multiplication by t raises the degree by one and the subtraction uses a strictly lower-degree term.",
+      "definitions": "Polynomial.X is t and Polynomial.C inserts real constants. The two base cases are 1 and t − x₁. The next polynomial is produced by multiplication by t − xₙ₊₂ and subtraction of yₙ₊₁ times the previous lower-degree polynomial.",
+      "dependencies": "The displayed three-term recurrence and base cases are in Theorem 7.1, p. 35, also displayed in §1.3. Lean uses Mathlib polynomial multiplication, subtraction and evaluation.",
+      "hypotheses": "The recurrence uses the given pair x,y over the reals and the zero-based induction variable only shifts indices. The x and y sequences use their original one-based entries.",
+      "nonvacuity": "Every Pₙ has leading coefficient one and degree n. Consequently the polynomials form a basis of the real polynomials, which determines the moment functional once their integrals are given.",
+      "quantifiers": "The source recurrence runs over n ≥ 1. For each Lean input n + 2, the source recurrence index is n + 1, so both recurrence rules generate the same sequence for all degrees.",
+      "scope_and_credit": "The recurrence is the Petrov–Scott Stieltjes association in Theorem 7.1. The problem asks about the measures for these exact polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The support condition includes the endpoint 0. The separate continuity clause rules out a mass there. The zeroth moment is one and power integrability is also imposed at degree zero.",
+      "clause": "normalized-stieltjes-measure",
+      "conclusion": "All power integrals are finite in exactly the orders required for a Stieltjes moment sequence. For probability, orthogonality with P₀ sets the integrals of all Pₙ, and the monic polynomial basis then fixes the normalized moments.",
+      "definitions": "A probability on [0,∞) extends by zero to a Borel measure of mass one on ℝ with ν(Iio 0) = 0. A real measure with those two properties restricts to the corresponding probability on the nonnegative half-line.",
+      "dependencies": "Theorem 7.1 supplies the Stieltjes domain, the moment condition and the recurrence. Mathlib Measure on ℝ uses the Borel measurable structure, and Integrable expresses absolute integrability.",
+      "hypotheses": "Theorem 7.1 starts with a positive measure with finite zeroth moment and infinite support, so the total mass is positive and finite. Normalization by that mass preserves moments up to scale, zero singleton masses, and orthogonality.",
+      "nonvacuity": "Nonnegative support identifies absolute power integrals with the ordinary moments. By linearity and a finite sum bound, each polynomial, its square, and any product PₘPₙ are integrable.",
+      "quantifiers": "The Borel measure is on the real line and each natural power is required to be integrable. The orthogonality tests range over every pair of distinct natural indices.",
+      "scope_and_credit": "The mass normalization reflects the ratios aₙ/a₀ in (7.1). Theorem 7.1 provides the association, and Problem 10.5 adds the atomlessness condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One index may be zero, which tests the mean of every positive-degree polynomial. Equal indices are excluded, leaving the diagonal norms free to be positive.",
+      "clause": "pairwise-orthogonality",
+      "conclusion": "The Lean equality sets the required L² inner product to zero for all distinct degrees. Orthogonality to the constant P₀ also identifies the moments of the same specialization.",
+      "definitions": "The real L² inner product of Pₘ and Pₙ is the integral of the product of their evaluations. Its zero value defines orthogonality for distinct indices.",
+      "dependencies": "Theorem 7.1 states the orthogonal-polynomial association. The L² reading uses real products, finite polynomial moments, and zero mass of each point.",
+      "hypotheses": "Moments of all orders make every polynomial square and every pair product integrable, so each polynomial gives an L² element and the product integral is defined.",
+      "nonvacuity": "The norm of a monic polynomial is positive since its finite real zero set has measure zero and the entire measure has mass one. Product integrability prevents a default zero integral outside the integrable case.",
+      "quantifiers": "Both indices are arbitrary natural numbers subject to m ≠ n. The same measure is used for every pair in the integral.",
+      "scope_and_credit": "Theorem 7.1 gives the orthogonality framework used in the source. The complete conjunction including continuity is the question posed by Petrov and Scott.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7a6fd1acc81ebe92052f616774dfd7c639bc44ef4e472bd0bb2c9daac88c8a71",
+  "repository": "lean4human/L4H-20261209-063511-15A0-FibonacciPositiveContinuousOrthogonalityMeasure",
+  "reviewer_operation": "site-review-xHMH6E-B38iw4OMsfJ7QA3C-PvvkGLdhdpgs2Ts5sBA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source is Petrov and Scott, arXiv:2412.21126v2, §10.6.3, Problem 10.5, with the open formulation in §1.3. The clauses bind the existential direction, all strict positivity determinants including shifts and small sizes, the precise polynomial recurrence, the Stieltjes domain and moment conditions, pairwise orthogonality, and continuity. The monic basis and orthogonality against P₀ identify the normalized moment functional. Zero singleton mass captures the continuous measure asked for on p. 53. The p. 54 sufficient condition has restricted hypotheses and does not settle the existence question.",
+  "source_digest": "0e2586159fe2c8f6daf4848fdaae1a7a728d061d81a586db5a94c7a62a9bdeb4",
+  "target_id": "proposition"
+}

@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a Fibonacci-positive specialization $(\\vec x,\\vec y)$ whose associated orthogonality measure on $[0,\\infty)$ is continuous?",
+      "id": "existence-and-continuity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (x y : ℕ → ℝ) (ν : Measure ℝ),\n    PetrovScott10_5.FibonacciPositive x y ∧\n      PetrovScott10_5.OrthogonalityMeasure x y ν ∧\n      ∀ t : ℝ, ν {t} = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The specialization consists of real sequences $\\vec x=(x_1,x_2,\\ldots)$ and $\\vec y=(y_1,y_2,\\ldots)$. It is Fibonacci positive if $s_w(\\vec x\\mid\\vec y)>0$ for every finite word $w$ on $\\{1,2\\}$, using the biserial clone Schur functions in Definition 2.5. Equivalently, require $A_n>0$ for every $n\\ge 0$ and $B_k(r)>0$ for every $k,r\\ge 0$, as in §4.1.",
+      "id": "fibonacci-positivity",
+      "lean_fragment": "def PetrovScott10_5.FibonacciPositive (x y : ℕ → ℝ) : Prop :=\n  (∀ n : ℕ, 0 < PetrovScott10_5.A x y n) ∧\n    (∀ k r : ℕ, 0 < PetrovScott10_5.B x y k r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The determinant $A_n$ has size $n$, with diagonal $x_i$, superdiagonal $y_i$ and subdiagonal $1$, and $A_0=1$.",
+      "id": "A-determinants",
+      "lean_fragment": "noncomputable def PetrovScott10_5.A (x y : ℕ → ℝ) (n : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin n =>\n    if i = j then x (i.val + 1)\n    else if j.val = i.val + 1 then y (i.val + 1)\n    else if i.val = j.val + 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The determinant $B_k(r)$ has size $k+1$, with first row $(y_{r+1},x_{r+1}y_{r+2},0,\\ldots)$ truncated to that size. Its remaining rows, indexed by $i=2,\\ldots,k+1$, have diagonal $x_{r+i+1}$, superdiagonal $y_{r+i+1}$ and subdiagonal $1$, with entries outside the matrix omitted.",
+      "id": "shifted-B-determinants",
+      "lean_fragment": "noncomputable def PetrovScott10_5.B (x y : ℕ → ℝ) (k r : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin (k + 1) =>\n    if i.val = 0 ∧ j.val = 0 then y (r + 1)\n    else if i.val = 0 ∧ j.val = 1 then x (r + 1) * y (r + 2)\n    else if i = j then x (r + i.val + 2)\n    else if j.val = i.val + 1 then y (r + i.val + 2)\n    else if i.val = j.val + 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomials determined by\n$$\nP_0(t)=1,\\qquad P_1(t)=t-x_1,\\qquad\nP_{n+1}(t)=(t-x_{n+1})P_n(t)-y_nP_{n-1}(t)\\quad(n\\ge 1)\n$$\nmust be pairwise orthogonal in $L^2(\\nu)$.",
+      "id": "monic-recurrence",
+      "lean_fragment": "noncomputable def PetrovScott10_5.polynomial (x y : ℕ → ℝ) : ℕ → Polynomial ℝ\n  | 0 => 1\n  | 1 => Polynomial.X - Polynomial.C (x 1)\n  | n + 2 =>\n      (Polynomial.X - Polynomial.C (x (n + 2))) * polynomial x y (n + 1) -\n        Polynomial.C (y (n + 1)) * polynomial x y n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More explicitly, seek a Borel probability measure $\\nu$ on $[0,\\infty)$ with finite moments of every order and $\\nu(\\{t\\})=0$ for every $t\\ge 0$.",
+      "id": "normalized-stieltjes-measure",
+      "lean_fragment": "def PetrovScott10_5.OrthogonalityMeasure (x y : ℕ → ℝ) (ν : Measure ℝ) : Prop :=\n  ν Set.univ = 1 ∧ ν (Set.Iio 0) = 0 ∧\n    (∀ n : ℕ, Integrable (fun t : ℝ => t ^ n) ν) ∧\n    (∀ m n : ℕ, m ≠ n →\n      (∫ t, (PetrovScott10_5.polynomial x y m).eval t *\n        (PetrovScott10_5.polynomial x y n).eval t ∂ν) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must be pairwise orthogonal in $L^2(\\nu)$.",
+      "id": "pairwise-orthogonality",
+      "lean_fragment": "    (∀ m n : ℕ, m ≠ n →\n      (∫ t, (PetrovScott10_5.polynomial x y m).eval t *\n        (PetrovScott10_5.polynomial x y n).eval t ∂ν) = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-86127189a04c6fc756ada8527ffcdc6663376cfb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition asks for real sequences satisfying the determinant criteria and a normalized, atomless Stieltjes measure for their stated monic recurrence. This formalizes the full existence question.",
+      "credit": "Leonid Petrov and Jeanne Scott pose Problem 10.5 in arXiv:2412.21126v2, §10.6.3, p. 53, and describe it as open in §1.3. Theorem 7.1 supplies the Stieltjes association. Page 54 cites Chihara for a sufficient condition for discreteness in a convergent-type subcase.",
+      "motivation": "Petrov and Scott ask whether the strict positivity of all clone Schur evaluations can coexist with a continuous Stieltjes orthogonality measure. Their familiar examples in §10 have discrete measures.",
+      "statement": "Does there exist a Fibonacci-positive specialization $(\\vec x,\\vec y)$ whose associated orthogonality measure on $[0,\\infty)$ is continuous? More explicitly, seek a Borel probability measure $\\nu$ on $[0,\\infty)$ with finite moments of every order and $\\nu(\\{t\\})=0$ for every $t\\ge 0$. The polynomials determined by\n$$\nP_0(t)=1,\\qquad P_1(t)=t-x_1,\\qquad\nP_{n+1}(t)=(t-x_{n+1})P_n(t)-y_nP_{n-1}(t)\\quad(n\\ge 1)\n$$\nmust be pairwise orthogonal in $L^2(\\nu)$.",
+      "title": "Continuous orthogonality measure for a Fibonacci-positive specialization (Petrov–Scott Problem 10.5)"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求存在满足行列式判据的实数列，以及对应首一多项式递推的一项正交测度。测度归一化为概率，所支撑的半直线为非负实数，所有阶矩有限且每个单点的测度为零。",
+      "credit": "Leonid Petrov 和 Jeanne Scott 在 arXiv:2412.21126v2 第 10.6.3 节第 53 页提出第 10.5 题，并在第 1.3 节说明这是开放问题。定理 7.1 给出 Stieltjes 对应，第 54 页援引 Chihara 给出收敛型特化的一个离散性充分条件。",
+      "motivation": "Petrov 和 Scott 问，Young–Fibonacci 格上克隆 Schur 函数的取值全部严格为正时，是否可以得到连续的 Stieltjes 正交测度。论文第 10 节列举的正特化给出离散测度。",
+      "statement": "是否存在一个 Fibonacci（斐波那契）正特化 $(\\vec x,\\vec y)$，使其在 $[0,\\infty)$ 上具有连续的正交测度？具体而言，求 $[0,\\infty)$ 上的 Borel 概率测度 $\\nu$，使其任意阶矩均有限，并且对每个 $t\\ge 0$ 都有 $\\nu(\\{t\\})=0$。由下式确定的多项式须在 $L^2(\\nu)$ 中两两正交。\n$$\nP_0(t)=1,\\qquad P_1(t)=t-x_1,\\qquad\nP_{n+1}(t)=(t-x_{n+1})P_n(t)-y_nP_{n-1}(t)\\quad(n\\ge 1).\n$$",
+      "title": "Fibonacci 正特化的连续正交测度（Petrov–Scott 第 10.5 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-063511-15A0-FibonacciPositiveContinuousOrthogonalityMeasure",
+  "review_scope": {
+    "boundary_cases": "The empty word gives A₀ = 1, the smallest B is B₀(r) = yᵣ₊₁, and P₀ = 1 is used for orthogonality against all positive degrees. The singleton at the origin is tested.",
+    "correspondence": {
+      "conclusion": "One specialization and one orthogonality measure must satisfy all conditions at once, including zero measure of every singleton, which expresses continuity of its distribution function.",
+      "correspondence": "The word recurrence yields the determinant equivalence, the Lean recursion has precisely the polynomial bases and steps of Theorem 7.1, and normalizing a finite positive orthogonality measure preserves both orthogonality and atomlessness.",
+      "definitions": "Equations (2.10) and (2.11) and Definition 4.1 identify positivity through every Aₙ and every shifted Bₖ(r). Theorem 7.1 identifies the monic polynomials and their orthogonality on the nonnegative half-line.",
+      "hypotheses": "Both sequences range over all real sequences, and all determinant positivity inequalities are strict. The measure has total mass one, is carried by [0,∞), and has moments of all natural orders.",
+      "reviewer": "site-review-xHMH6E-B38iw4OMsfJ7QA3C-PvvkGLdhdpgs2Ts5sBA",
+      "scope": "The statement follows the numbered Problem 10.5 and its formulation in §1.3. The question concerns existence of an atomless measure for any Fibonacci-positive specialization and includes singular continuous measures. Section 18 summarizes the issue in terms of discreteness of support.",
+      "source_statement": "Problem 10.5 of arXiv:2412.21126v2, p. 53, asks for a Fibonacci-positive specialization with a continuous associated orthogonality measure. Section 1.3, p. 6, states the same existence question."
+    },
+    "dependencies": "The source correspondence uses Definition 2.5, §4.1 and Theorem 7.1. The target uses only the listed Mathlib imports for real determinants, polynomials, Borel measures and Bochner integration.",
+    "domains": "One-based real parameter sequences are represented on ℕ with zero unused. Nonnegative indices enumerate finite words, determinant shifts and polynomial degrees. The measure is Borel on ℝ with zero mass on the negative half-line.",
+    "nonvacuity": "The specialization condition has witnesses such as Plancherel. Unit mass excludes the zero measure, atomlessness forces infinite support, and all moments ensure that the polynomial integrals are genuine. Monicity ensures each square has positive integral under an atomless probability.",
+    "preparer": "site-publication-86127189a04c6fc756ada8527ffcdc6663376cfb",
+    "reviewer": "site-review-xHMH6E-B38iw4OMsfJ7QA3C-PvvkGLdhdpgs2Ts5sBA",
+    "source_sha256": "0e2586159fe2c8f6daf4848fdaae1a7a728d061d81a586db5a94c7a62a9bdeb4",
+    "target_digest": "8a9e4459fe6f30867a00b5cf6cd0a21c2b6a3568a66df9f9285a33b560806085"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leonid Petrov",
+      "Jeanne Scott"
+    ],
+    "locator": "arXiv:2412.21126v2, §10.6.3, Problem 10.5, printed and PDF p. 53.",
+    "path": "README.md",
+    "prior_credit": "Petrov and Scott pose Problem 10.5. Theorem 7.1 supplies the Stieltjes association. In §10.6.2 they exclude the Laguerre specializations. In §10.6.3 they cite Chihara (1978, pp. 120–121) for a sufficient discreteness condition for convergent-type specializations when the sequence c_k has a finite limit.",
+    "revision": "86127189a04c6fc756ada8527ffcdc6663376cfb",
+    "sha256": "0e2586159fe2c8f6daf4848fdaae1a7a728d061d81a586db5a94c7a62a9bdeb4"
+  },
+  "source_digest": "0e2586159fe2c8f6daf4848fdaae1a7a728d061d81a586db5a94c7a62a9bdeb4",
+  "sources": {
+    "README.md": {
+      "sha256": "0e2586159fe2c8f6daf4848fdaae1a7a728d061d81a586db5a94c7a62a9bdeb4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.MeasureTheory.Integral.Bochner.Basic\nimport Mathlib.MeasureTheory.Measure.Lebesgue.Basic\n\nopen MeasureTheory\n\n/-- The size-`n` determinant `A_n` in (2.10). The sequence indices start at one. -/\nnoncomputable def PetrovScott10_5.A (x y : ℕ → ℝ) (n : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin n =>\n    if i = j then x (i.val + 1)\n    else if j.val = i.val + 1 then y (i.val + 1)\n    else if i.val = j.val + 1 then 1 else 0)\n\n/-- The size-`k + 1` determinant `B_k` in (2.10) with both sequences shifted by `r`. -/\nnoncomputable def PetrovScott10_5.B (x y : ℕ → ℝ) (k r : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin (k + 1) =>\n    if i.val = 0 ∧ j.val = 0 then y (r + 1)\n    else if i.val = 0 ∧ j.val = 1 then x (r + 1) * y (r + 2)\n    else if i = j then x (r + i.val + 2)\n    else if j.val = i.val + 1 then y (r + i.val + 2)\n    else if i.val = j.val + 1 then 1 else 0)\n\n/-- Strict positivity of all clone Schur evaluations, using the equivalent determinant\ncriterion in §4.1, including `A_0 = 1` and all shifted `B_0`. -/\ndef PetrovScott10_5.FibonacciPositive (x y : ℕ → ℝ) : Prop :=\n  (∀ n : ℕ, 0 < PetrovScott10_5.A x y n) ∧\n    (∀ k r : ℕ, 0 < PetrovScott10_5.B x y k r)\n\n/-- The monic polynomials from the three-term recurrence in Theorem 7.1. -/\nnoncomputable def PetrovScott10_5.polynomial (x y : ℕ → ℝ) : ℕ → Polynomial ℝ\n  | 0 => 1\n  | 1 => Polynomial.X - Polynomial.C (x 1)\n  | n + 2 =>\n      (Polynomial.X - Polynomial.C (x (n + 2))) * polynomial x y (n + 1) -\n        Polynomial.C (y (n + 1)) * polynomial x y n\n\n/-- A normalized Stieltjes orthogonality measure for the recurrence of `(x, y)`. -/\ndef PetrovScott10_5.OrthogonalityMeasure (x y : ℕ → ℝ) (ν : Measure ℝ) : Prop :=\n  ν Set.univ = 1 ∧ ν (Set.Iio 0) = 0 ∧\n    (∀ n : ℕ, Integrable (fun t : ℝ => t ^ n) ν) ∧\n    (∀ m n : ℕ, m ≠ n →\n      (∫ t, (PetrovScott10_5.polynomial x y m).eval t *\n        (PetrovScott10_5.polynomial x y n).eval t ∂ν) = 0)\n\n/-- Petrov–Scott Problem 10.5, with continuity of the measure expressed by zero singleton mass. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (x y : ℕ → ℝ) (ν : Measure ℝ),\n    PetrovScott10_5.FibonacciPositive x y ∧\n      PetrovScott10_5.OrthogonalityMeasure x y ν ∧\n      ∀ t : ℝ, ν {t} = 0\n",
+    "state": "preparing",
+    "target_digest": "8a9e4459fe6f30867a00b5cf6cd0a21c2b6a3568a66df9f9285a33b560806085"
+  },
+  "target_id": "proposition"
+}

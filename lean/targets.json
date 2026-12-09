@@ -24,6 +24,30 @@
           "value": "本题问 Young–Fibonacci 格上所有克隆 Schur 函数的取值严格为正，能否与无原子的 Stieltjes 正交测度同时成立。第 10 节所举具有 Fibonacci 正性的 Askey 体系例子都给出离散测度。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word gives A₀ = 1, the smallest B is B₀(r) = yᵣ₊₁, and P₀ = 1 is used for orthogonality against all positive degrees. The singleton at the origin is tested.",
+        "correspondence": {
+          "conclusion": "One specialization and one orthogonality measure must satisfy all conditions at once, including zero measure of every singleton, which expresses continuity of its distribution function.",
+          "correspondence": "The word recurrence yields the determinant equivalence, the Lean recursion has precisely the polynomial bases and steps of Theorem 7.1, and normalizing a finite positive orthogonality measure preserves both orthogonality and atomlessness.",
+          "definitions": "Equations (2.10) and (2.11) and Definition 4.1 identify positivity through every Aₙ and every shifted Bₖ(r). Theorem 7.1 identifies the monic polynomials and their orthogonality on the nonnegative half-line.",
+          "hypotheses": "Both sequences range over all real sequences, and all determinant positivity inequalities are strict. The measure has total mass one, is carried by [0,∞), and has moments of all natural orders.",
+          "reviewer": "site-review-xHMH6E-B38iw4OMsfJ7QA3C-PvvkGLdhdpgs2Ts5sBA",
+          "scope": "The statement follows the numbered Problem 10.5 and its formulation in §1.3. The question concerns existence of an atomless measure for any Fibonacci-positive specialization and includes singular continuous measures. Section 18 summarizes the issue in terms of discreteness of support.",
+          "source_statement": "Problem 10.5 of arXiv:2412.21126v2, p. 53, asks for a Fibonacci-positive specialization with a continuous associated orthogonality measure. Section 1.3, p. 6, states the same existence question."
+        },
+        "dependencies": "The source correspondence uses Definition 2.5, §4.1 and Theorem 7.1. The target uses only the listed Mathlib imports for real determinants, polynomials, Borel measures and Bochner integration.",
+        "domains": "One-based real parameter sequences are represented on ℕ with zero unused. Nonnegative indices enumerate finite words, determinant shifts and polynomial degrees. The measure is Borel on ℝ with zero mass on the negative half-line.",
+        "evidence": {
+          "audit_sha256": "a3a117f3b7d32d58373bc8c4e6effe182ef8b481b40992bf26fc2fc2e4a9c54c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a6fd1acc81ebe92052f616774dfd7c639bc44ef4e472bd0bb2c9daac88c8a71"
+        },
+        "nonvacuity": "The specialization condition has witnesses such as Plancherel. Unit mass excludes the zero measure, atomlessness forces infinite support, and all moments ensure that the polynomial integrals are genuine. Monicity ensures each square has positive integral under an atomless probability.",
+        "preparer": "site-publication-86127189a04c6fc756ada8527ffcdc6663376cfb",
+        "reviewer": "site-review-xHMH6E-B38iw4OMsfJ7QA3C-PvvkGLdhdpgs2Ts5sBA",
+        "source_sha256": "0e2586159fe2c8f6daf4848fdaae1a7a728d061d81a586db5a94c7a62a9bdeb4",
+        "target_digest": "8a9e4459fe6f30867a00b5cf6cd0a21c2b6a3568a66df9f9285a33b560806085"
+      },
       "source": {
         "authors": [
           "Leonid Petrov",
@@ -35,7 +59,7 @@
         "revision": "86127189a04c6fc756ada8527ffcdc6663376cfb",
         "sha256": "0e2586159fe2c8f6daf4848fdaae1a7a728d061d81a586db5a94c7a62a9bdeb4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a9e4459fe6f30867a00b5cf6cd0a21c2b6a3568a66df9f9285a33b560806085"
     }
   }
